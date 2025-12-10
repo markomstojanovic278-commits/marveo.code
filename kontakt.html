@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt | Marveo Code</title>
+  <link rel="stylesheet" href="CSS/kontakt.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="logo">
+      <img src="IMG/marveo_logo_transparent.png" alt="Marveo Code logo" class="logo-img">
+      <span class="logo-text">Marveo <span>Code</span></span>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html">Početna</a>
+      <a href="usluge.html">Usluge</a>
+      <a href="oNama.html">O nama</a>
+      <a href="kontakt.html" class="active">Kontakt</a>
+    </nav>
+  </header>
+
+  <!-- KONTAKT FORMA -->
+  <section class="section contact">
+    <div class="section-inner">
+      <h1>Kontaktirajte nas</h1>
+      <p>Popunite formu ispod ili nam pišite direktno na Instagramu:
+        <a href="https://www.instagram.com/marveo.code" target="_blank">@marveo.code</a>
+      </p>
+
+      <form action="https://formspree.io/f/xvgnvqqa" method="POST" class="contact-form">
+        <div class="form-group">
+          <label for="name">Ime i prezime</label>
+          <input type="text" id="name" name="name" required placeholder="Vaše ime...">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email adresa</label>
+          <input type="email" id="email" name="email" required placeholder="primer@email.com">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Broj telefona</label>
+          <input type="tel" id="phone" name="phone" placeholder="+381 6x xxx xxxx">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Poruka</label>
+          <textarea id="message" name="message" rows="5" required placeholder="Vaša poruka..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Pošalji poruku</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Marveo Code – Sva prava zadržana</p>
+  </footer>
+
+ <script>
+document.addEventListener("DOMContentLoaded", function() {
+  // ========== GODINA U FOOTERU ==========
+  const yearSpan = document.getElementById('year');
+  if (yearSpan) {
+    yearSpan.textContent = new Date().getFullYear();
+  }
+
+  // ========== KONTAKT FORMA ==========
+  const form = document.querySelector(".contact-form");
+
+  if (form) {
+    form.addEventListener("submit", async function(e) {
+      e.preventDefault(); // sprečava reload i Formspree stranicu
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          // Obrisi sva polja
+          form.reset();
+
+          // Ukloni staru poruku ako postoji
+          const oldMsg = form.querySelector(".form-success");
+          if (oldMsg) oldMsg.remove();
+
+          // Prikaži novu poruku o uspehu
+          const success = document.createElement("p");
+          success.textContent = "✅ Poruka je uspešno poslata!";
+          success.style.color = "#caa76b";
+          success.style.fontWeight = "600";
+          success.style.marginTop = "10px";
+          success.classList.add("form-success");
+          form.appendChild(success);
+
+          // Automatski ukloni poruku posle 5 sekundi
+          setTimeout(() => success.remove(), 5000);
+        } else {
+          alert("❌ Došlo je do greške prilikom slanja poruke. Pokušajte ponovo.");
+        }
+      } catch (error) {
+        alert("⚠️ Greška u mreži. Proverite internet konekciju.");
+      }
+    });
+  }
+});
+</script>
+<script id="messenger-widget-b" src="https://cdn.botpenguin.com/website-bot.js" defer>6931d016d8410c919e6ce698,6931ccaf1c942fe1ccd23342,agent</script>
+
+
+</body>
+</html>
+

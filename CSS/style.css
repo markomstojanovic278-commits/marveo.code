@@ -1,0 +1,389 @@
+/* ============ OSNOVE ============ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #050505;
+  --bg-soft: #101010;
+  --text: #f5f5f5;
+  --muted: #b3b3b3;
+  --gold: #caa76b;
+  --gold-soft: #caa76b22;
+  --border: #262626;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+               Roboto, Arial, sans-serif;
+  background: radial-gradient(circle at top, #151515 0%, #000 55%);
+  color: var(--text);
+}
+
+/* ============ GLOBAL ============ */
+
+.section {
+  padding: 80px 20px;
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+p {
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.section h2 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.section-intro {
+  max-width: 640px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+/* ============ HEADER ============ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: linear-gradient(to bottom, #050505ee, #050505cc, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 4px rgba(202,167,107,0.4));
+}
+
+.logo-text {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.9rem;
+}
+
+.logo-text span {
+  color: var(--gold);
+}
+
+.main-nav {
+  display: flex;
+  gap: 24px;
+  font-size: 0.95rem;
+}
+
+.main-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.25s ease;
+}
+
+.main-nav a:hover {
+  color: var(--text);
+}
+
+.main-nav a:hover::after {
+  width: 100%;
+}
+
+/* ============ HERO ============ */
+
+.hero {
+  padding: 90px 20px 80px;
+}
+
+.hero-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
+  margin-bottom: 16px;
+}
+
+.hero-subtitle {
+  max-width: 620px;
+  margin: 0 auto 32px;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+/* Buttons */
+
+.btn-primary,
+.btn-ghost,
+.btn-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #e5c98a, var(--gold));
+  color: #000;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8);
+}
+
+.btn-ghost {
+  border-color: var(--gold-soft);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.btn-instagram {
+  background: #000;
+  border-color: var(--gold);
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.btn-instagram i {
+  font-size: 1.1rem;
+}
+
+.btn-instagram:hover {
+  background: var(--gold);
+  color: #000;
+}
+
+/* ============ USLUGE ============ */
+
+.services {
+  background: radial-gradient(circle at top, #16120b 0, #050505 48%);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.service-card {
+  background: #0a0a0a;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  padding: 26px 22px 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, var(--gold-soft), transparent 58%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.service-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  border: 1px solid var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.service-icon i {
+  color: var(--gold);
+  font-size: 1.2rem;
+}
+
+.service-card h3 {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.service-card p {
+  position: relative;
+  z-index: 1;
+  font-size: 0.95rem;
+}
+
+/* ============ ZAŠTO NAS ============ */
+
+.why-us {
+  background: #050505;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.why-text p + p {
+  margin-top: 14px;
+}
+
+.why-list {
+  list-style: none;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: #0a0a0a;
+  padding: 18px 20px;
+  font-size: 0.95rem;
+}
+
+.why-list li + li {
+  margin-top: 10px;
+}
+
+/* ============ KONTAKT ============ */
+
+.contact {
+  background: radial-gradient(circle at bottom, #1d180f 0, #050505 55%);
+}
+
+.contact-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.contact-text h2 {
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.contact-text p {
+  max-width: 520px;
+}
+
+/* ============ FOOTER ============ */
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 18px 16px 26px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: #050505;
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact-text h2 {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .main-nav {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 18px;
+    font-size: 0.9rem;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 80px;
+  }
+
+  .section {
+    padding: 60px 16px;
+  }
+}

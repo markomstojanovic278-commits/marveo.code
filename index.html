@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marveo Code – Izrada sajtova i onlajn prodavnica</title>
+
+  <link rel="stylesheet" href="CSS/style.css">
+
+  <!-- Ikonice (Instagram) – opciono -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        integrity="sha512-3hXGqZqfF2u1V2c0..."
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="logo">
+      <img src="IMG/marveo_logo_transparent.png" alt="Marveo Code logo" class="logo-img">
+      <span class="logo-text">Marveo <span>Code</span></span>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html" class="active">Početna</a>
+      <a href="usluge.html">Usluge</a>
+      <a href="oNama.html">O nama</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Usluge web razvoja</h1>
+      <p class="hero-subtitle">
+        Izrada modernih i brzih sajtova, onlajn prodavnica i landing stranica
+        koje pretvaraju posetioce u klijente.
+      </p>
+
+      <div class="hero-cta">
+        <a class="btn-primary" href="#kontakt">Zakažite konsultacije</a>
+        <a class="btn-ghost" href="https://www.instagram.com/marveo.code" target="_blank" rel="noopener">
+          Pogledajte radove na Instagramu
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- USLUGE -->
+  <section id="usluge" class="section services">
+    <div class="section-inner">
+      <h2>Šta radimo</h2>
+      <p class="section-intro">
+        Fokusirani smo na mala i srednja preduzeća, salone, prodavnice
+        i lične brendove kojima je potreban profesionalan nastup na internetu.
+      </p>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <h3>Prilagođeni sajtovi</h3>
+          <p>
+            Dizajn i izrada sajtova po meri – prezentacioni sajtovi, landing
+            stranice i portfolio sajtovi prilagođeni vašem brendu.
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </div>
+          <h3>Razvoj e-trgovine</h3>
+          <p>
+            Izrada funkcionalnih i jednostavnih onlajn prodavnica
+            sa jasnim procesom naručivanja i fokusom na konverzije.
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">
+            <i class="fa-solid fa-gear"></i>
+          </div>
+          <h3>Održavanje sajta</h3>
+          <p>
+            Tehničko održavanje, sigurnosne provere, ažuriranja i manja
+            vizuelna prilagođavanja kako bi vaš sajt uvek radio besprekorno.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZAŠTO IZABRATI NAS -->
+  <section id="o-nama" class="section why-us">
+    <div class="section-inner">
+      <h2>Zašto izabrati Marveo Code</h2>
+
+      <div class="why-grid">
+        <div class="why-text">
+          <p>
+            Verujemo da svaki brend zaslužuje sajt koji izgleda profesionalno,
+            radi brzo i jasno vodi korisnika do akcije – poziva, poruke ili kupovine.
+          </p>
+          <p>
+            Sa klijentima radimo 1-na-1: od ideje i strukture sajta,
+            preko dizajna, do finalne realizacije i podešavanja osnovne
+            SEO optimizacije.
+          </p>
+        </div>
+
+        <ul class="why-list">
+          <li>✔ Fokus na rezultat – više upita i prodaja</li>
+          <li>✔ Dizajn usklađen sa vašim brendom</li>
+          <li>✔ Jasna komunikacija i brza izmena sadržaja</li>
+          <li>✔ Mogućnost dugoročne saradnje i održavanja</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT / INSTAGRAM -->
+  <section id="kontakt" class="section contact">
+    <div class="section-inner contact-inner">
+      <div class="contact-text">
+        <h2>Hajde da napravimo sajt za vaš biznis</h2>
+        <p>
+          Pošaljite nam poruku na Instagramu i napišite ukratko
+          čime se bavite i kakav sajt vam je potreban.
+        </p>
+      </div>
+
+      <a class="btn-instagram"
+         href="https://www.instagram.com/marveo.code"
+         target="_blank"
+         rel="noopener">
+        <i class="fa-brands fa-instagram"></i>
+        @marveo.code
+      </a>
+    </div>
+  </section>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> Marveo Code · Izrada sajtova i onlajn prodavnica</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script id="messenger-widget-b" src="https://cdn.botpenguin.com/website-bot.js" defer>6931d016d8410c919e6ce698,6931ccaf1c942fe1ccd23342,agent</script>
+
+</body>
+</html>
